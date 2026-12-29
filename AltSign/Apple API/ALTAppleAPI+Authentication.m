@@ -207,6 +207,7 @@ NSData *ALTCreateAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSString
         @"X-Apple-I-MD-RINFO": @(anisetteData.routingInfo),
         @"X-Mme-Device-Id": anisetteData.deviceUniqueIdentifier,
         @"X-Apple-I-SRL-NO": anisetteData.deviceSerialNumber,
+        @"capp": @"Xcode",
         @"X-Apple-Client-App-Name": @"Xcode",
         @"X-Apple-I-Client-Bundle-Id": @"com.apple.dt.Xcode",
     } mutableCopy];
@@ -707,6 +708,10 @@ NSData *ALTCreateAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSString
     [httpHeaders enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSString *value, BOOL *stop) {
         [request setValue:value forHTTPHeaderField:key];
     }];
+
+    // GrandSlam rejects sign-in with error -20970 unless the request identifies as Xcode.
+    [request setValue:@"Xcode" forHTTPHeaderField:@"X-Apple-Client-App-Name"];
+    [request setValue:@"com.apple.dt.Xcode" forHTTPHeaderField:@"X-Apple-I-Client-Bundle-Id"];
     
     NSURLSessionDataTask *dataTask = [self.session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         if (data == nil)
