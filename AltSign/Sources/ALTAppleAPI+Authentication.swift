@@ -267,6 +267,9 @@ private extension ALTAppleAPI
             "X-Apple-I-MD": anisetteData.oneTimePassword,
             "X-Apple-I-MD-M": anisetteData.machineID,
             "X-Mme-Device-Id": anisetteData.deviceUniqueIdentifier,
+            // Identifying as Xcode is required, otherwise GrandSlam rejects sign-in with error -20970.
+            "X-Apple-Client-App-Name": "Xcode",
+            "X-Apple-I-Client-Bundle-Id": "com.apple.dt.Xcode",
         ] as [String: Any]
         
         return clientDictionary
