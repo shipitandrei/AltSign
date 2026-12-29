@@ -268,6 +268,7 @@ private extension ALTAppleAPI
             "X-Apple-I-MD-M": anisetteData.machineID,
             "X-Mme-Device-Id": anisetteData.deviceUniqueIdentifier,
             // Identifying as Xcode is required, otherwise GrandSlam rejects sign-in with error -20970.
+            "capp": "Xcode",
             "X-Apple-Client-App-Name": "Xcode",
             "X-Apple-I-Client-Bundle-Id": "com.apple.dt.Xcode",
         ] as [String: Any]
@@ -573,6 +574,9 @@ private extension ALTAppleAPI
                 "Accept": "text/x-xml-plist",
                 "X-Xcode-Version": "27.0 (27A5218g)",
                 "X-Apple-App-Info": "com.apple.gs.xcode.auth",
+                // GrandSlam rejects sign-in with error -20970 unless the request identifies as Xcode.
+                "X-Apple-Client-App-Name": "Xcode",
+                "X-Apple-I-Client-Bundle-Id": "com.apple.dt.Xcode",
                 "Connection": "close",
                 "User-Agent": self.userAgent
             ]
