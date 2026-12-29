@@ -207,6 +207,8 @@ NSData *ALTCreateAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSString
         @"X-Apple-I-MD-RINFO": @(anisetteData.routingInfo),
         @"X-Mme-Device-Id": anisetteData.deviceUniqueIdentifier,
         @"X-Apple-I-SRL-NO": anisetteData.deviceSerialNumber,
+        @"X-Apple-Client-App-Name": @"Xcode",
+        @"X-Apple-I-Client-Bundle-Id": @"com.apple.dt.Xcode",
     } mutableCopy];
     
     /* Begin CoreCrypto Logic */
